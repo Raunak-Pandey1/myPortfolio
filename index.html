@@ -1,0 +1,2112 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Raunak Pandey | Computer Science & Engineering Portfolio</title>
+
+    <meta name="description"
+        content="Portfolio of Raunak Pandey - B.Tech Computer Science and Engineering student, programmer and technology enthusiast.">
+
+    <style>
+
+        /* =========================
+           GLOBAL
+        ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --bg: #050816;
+            --bg2: #0a1024;
+            --card: rgba(15, 23, 42, 0.72);
+            --border: rgba(148, 163, 184, 0.16);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --primary: #38bdf8;
+            --secondary: #8b5cf6;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(56, 189, 248, 0.12),
+                    transparent 30%
+                ),
+                radial-gradient(
+                    circle at 90% 20%,
+                    rgba(139, 92, 246, 0.12),
+                    transparent 30%
+                ),
+                var(--bg);
+
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .section-title h2 {
+            font-size: clamp(30px, 5vw, 46px);
+            margin-top: 8px;
+        }
+
+        .section-title p {
+            color: var(--muted);
+            max-width: 680px;
+            margin: 12px auto 0;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+
+            background: rgba(5, 8, 22, 0.78);
+            backdrop-filter: blur(15px);
+
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            height: 72px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #cbd5e1;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+
+            border: none;
+            background: transparent;
+
+            color: white;
+            font-size: 27px;
+
+            cursor: pointer;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        #home {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+
+            padding-top: 100px;
+        }
+
+        .hero {
+            display: grid;
+
+            grid-template-columns: 1.25fr 0.75fr;
+
+            gap: 60px;
+
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding: 7px 14px;
+
+            border: 1px solid rgba(56, 189, 248, 0.3);
+
+            background: rgba(56, 189, 248, 0.08);
+
+            border-radius: 50px;
+
+            color: var(--primary);
+
+            font-size: 13px;
+
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 76px);
+
+            line-height: 1.05;
+
+            margin-bottom: 20px;
+        }
+
+        .gradient-text {
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+        }
+
+        .hero h3 {
+            font-size: clamp(18px, 2vw, 25px);
+
+            color: #cbd5e1;
+
+            font-weight: 500;
+
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            color: var(--muted);
+
+            max-width: 680px;
+
+            font-size: 17px;
+        }
+
+        .hero-buttons {
+            display: flex;
+
+            gap: 15px;
+
+            margin-top: 30px;
+
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 22px;
+
+            border-radius: 10px;
+
+            border: 1px solid var(--border);
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color: white;
+
+            border: none;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+        }
+
+
+        /* =========================
+           HERO CARD
+        ========================= */
+
+        .hero-card {
+            height: 380px;
+
+            border-radius: 25px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(56, 189, 248, 0.1),
+                    rgba(139, 92, 246, 0.1)
+                ),
+                var(--card);
+
+            border: 1px solid var(--border);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .hero-circle {
+            width: 210px;
+            height: 210px;
+
+            border-radius: 50%;
+
+            border: 2px solid rgba(56, 189, 248, 0.4);
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 75px;
+
+            box-shadow:
+                0 0 40px rgba(56, 189, 248, 0.18),
+                inset 0 0 40px rgba(139, 92, 246, 0.1);
+
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        .floating {
+            position: absolute;
+
+            padding: 8px 14px;
+
+            border-radius: 8px;
+
+            background: rgba(15, 23, 42, 0.9);
+
+            border: 1px solid var(--border);
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+        }
+
+        .f1 {
+            top: 30px;
+            left: 25px;
+        }
+
+        .f2 {
+            right: 25px;
+            top: 80px;
+        }
+
+        .f3 {
+            bottom: 35px;
+            left: 40px;
+        }
+
+        .f4 {
+            bottom: 65px;
+            right: 30px;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about-grid {
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            backdrop-filter: blur(10px);
+        }
+
+        .glass-card h3 {
+            margin-bottom: 15px;
+
+            font-size: 23px;
+        }
+
+        .glass-card p {
+            color: var(--muted);
+        }
+
+
+        /* =========================
+           SKILLS
+        ========================= */
+
+        .skills-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 18px;
+        }
+
+        .skill-card {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            padding: 25px;
+
+            transition: 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-7px);
+
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .skill-card .icon {
+            font-size: 30px;
+
+            margin-bottom: 12px;
+        }
+
+        .skill-card h3 {
+            font-size: 18px;
+
+            margin-bottom: 10px;
+        }
+
+        .skill-card p {
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        .tags {
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+            margin-top: 14px;
+        }
+
+        .tag {
+            font-size: 12px;
+
+            padding: 5px 9px;
+
+            border-radius: 6px;
+
+            background: rgba(56, 189, 248, 0.08);
+
+            color: #bae6fd;
+
+            border: 1px solid rgba(56, 189, 248, 0.12);
+        }
+
+
+        /* =========================
+           PROJECT
+        ========================= */
+
+        .projects-grid {
+            display: grid;
+
+            grid-template-columns: 1fr;
+
+            gap: 25px;
+
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+        .project {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 35px;
+
+            transition: 0.35s;
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+        .project::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+
+            height: 3px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+        }
+
+        .project:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 20px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .project-number {
+            font-size: 14px;
+
+            color: var(--primary);
+
+            font-weight: bold;
+        }
+
+        .project h3 {
+            font-size: 28px;
+
+            margin: 10px 0;
+        }
+
+        .project h4 {
+            color: #cbd5e1;
+
+            font-size: 15px;
+
+            margin-bottom: 15px;
+
+            font-weight: 500;
+        }
+
+        .project p {
+            color: var(--muted);
+
+            font-size: 15px;
+        }
+
+        .project ul {
+            margin: 20px 0;
+
+            padding-left: 20px;
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        .project li {
+            margin-bottom: 8px;
+        }
+
+
+        /* =========================
+           CERTIFICATES
+        ========================= */
+
+        .certificates-grid {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 22px;
+
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+        .certificate {
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 18px;
+
+            padding: 28px;
+
+            transition: 0.3s;
+        }
+
+        .certificate:hover {
+            transform: translateY(-6px);
+
+            border-color: rgba(56, 189, 248, 0.4);
+        }
+
+        .certificate .icon {
+            font-size: 34px;
+
+            margin-bottom: 12px;
+        }
+
+        .certificate h3 {
+            font-size: 19px;
+
+            margin-bottom: 8px;
+        }
+
+        .certificate p {
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        .certificate span {
+            display: inline-block;
+
+            margin-top: 12px;
+
+            color: var(--primary);
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           ACHIEVEMENTS
+        ========================= */
+
+        .achievement-list {
+            max-width: 850px;
+
+            margin: auto;
+
+            display: grid;
+
+            gap: 15px;
+        }
+
+        .achievement {
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 18px;
+
+            padding: 22px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 15px;
+
+            transition: 0.3s;
+        }
+
+        .achievement:hover {
+            transform: translateX(6px);
+        }
+
+        .achievement-icon {
+            min-width: 45px;
+
+            height: 45px;
+
+            border-radius: 50%;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 20px;
+        }
+
+        .achievement p {
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           EDUCATION
+        ========================= */
+
+        .timeline {
+            max-width: 850px;
+
+            margin: auto;
+
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+
+            position: absolute;
+
+            left: 20px;
+
+            top: 0;
+
+            bottom: 0;
+
+            width: 2px;
+
+            background: rgba(56, 189, 248, 0.25);
+        }
+
+        .timeline-item {
+            position: relative;
+
+            padding-left: 60px;
+
+            margin-bottom: 40px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+
+            left: 10px;
+
+            top: 8px;
+
+            width: 22px;
+
+            height: 22px;
+
+            border-radius: 50%;
+
+            background: var(--primary);
+
+            box-shadow:
+                0 0 20px rgba(56, 189, 248, 0.5);
+        }
+
+        .timeline-item h3 {
+            font-size: 22px;
+        }
+
+        .timeline-item h4 {
+            color: var(--primary);
+
+            margin: 5px 0;
+
+            font-size: 16px;
+        }
+
+        .timeline-item p {
+            color: var(--muted);
+        }
+
+        .score {
+            display: inline-block;
+
+            margin-top: 8px;
+
+            padding: 5px 10px;
+
+            border-radius: 6px;
+
+            background: rgba(56, 189, 248, 0.08);
+
+            color: #bae6fd !important;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           SOFT SKILLS
+        ========================= */
+
+        .soft-skills {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 15px;
+
+            max-width: 850px;
+
+            margin: auto;
+        }
+
+        .soft-skill {
+            padding: 25px 15px;
+
+            text-align: center;
+
+            border-radius: 15px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            transition: 0.3s;
+        }
+
+        .soft-skill:hover {
+            transform: translateY(-5px);
+        }
+
+        .soft-skill .emoji {
+            font-size: 32px;
+
+            margin-bottom: 8px;
+        }
+
+        .soft-skill h3 {
+            font-size: 15px;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact-box {
+            max-width: 900px;
+
+            margin: auto;
+
+            text-align: center;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            border-radius: 25px;
+
+            padding: 60px 30px;
+        }
+
+        .contact-box h2 {
+            font-size: 40px;
+
+            margin-bottom: 15px;
+        }
+
+        .contact-box p {
+            color: var(--muted);
+
+            margin-bottom: 25px;
+        }
+
+        .contact-info {
+            display: flex;
+
+            justify-content: center;
+
+            flex-wrap: wrap;
+
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        .contact-item {
+            padding: 10px 16px;
+
+            border: 1px solid var(--border);
+
+            border-radius: 8px;
+
+            color: #cbd5e1;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            border-top: 1px solid var(--border);
+
+            padding: 30px 0;
+
+            text-align: center;
+
+            color: var(--muted);
+
+            font-size: 14px;
+        }
+
+        footer span {
+            color: var(--primary);
+        }
+
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media (max-width: 950px) {
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-card {
+                height: 300px;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .soft-skills {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            section {
+                padding: 75px 0;
+            }
+
+            .nav-links {
+                position: absolute;
+
+                top: 72px;
+
+                left: 0;
+
+                width: 100%;
+
+                flex-direction: column;
+
+                gap: 0;
+
+                background: rgba(5, 8, 22, 0.98);
+
+                border-bottom: 1px solid var(--border);
+
+                display: none;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                padding: 14px 5%;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .certificates-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .soft-skills {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .hero h1 {
+                font-size: 45px;
+            }
+
+            .contact-box h2 {
+                font-size: 30px;
+            }
+
+            .project {
+                padding: 25px;
+            }
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVBAR
+    ========================= -->
+
+    <header>
+
+        <div class="container">
+
+            <nav>
+
+                <a href="#home" class="logo">
+                    RAUNAK<span>.</span>
+                </a>
+
+                <button class="menu-btn" onclick="toggleMenu()">
+                    ☰
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+
+                    <li>
+                        <a href="#home">Home</a>
+                    </li>
+
+                    <li>
+                        <a href="#about">About</a>
+                    </li>
+
+                    <li>
+                        <a href="#skills">Skills</a>
+                    </li>
+
+                    <li>
+                        <a href="#projects">Projects</a>
+                    </li>
+
+                    <li>
+                        <a href="#certificates">Certificates</a>
+                    </li>
+
+                    <li>
+                        <a href="#achievements">Achievements</a>
+                    </li>
+
+                    <li>
+                        <a href="#education">Education</a>
+                    </li>
+
+                    <li>
+                        <a href="#contact">Contact</a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section id="home">
+
+        <div class="container hero">
+
+            <div>
+
+                <div class="badge">
+                    🚀 B.Tech Computer Science & Engineering Student
+                </div>
+
+                <h1>
+
+                    Hi, I'm
+
+                    <span class="gradient-text">
+                        Raunak
+                    </span>
+
+                </h1>
+
+                <h3>
+                    Computer Science & Engineering • Programmer • Problem Solver
+                </h3>
+
+                <p>
+                    I am a Computer Science and Engineering student passionate
+                    about programming, web development and building practical
+                    technology solutions. I enjoy learning new technologies,
+                    solving problems and turning ideas into working projects.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#projects"
+                        class="btn btn-primary">
+                        View My Project →
+                    </a>
+
+                    <a href="#contact"
+                        class="btn">
+                        Let's Connect
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-card">
+
+                <div class="hero-circle">
+                    💻
+                </div>
+
+                <div class="floating f1">
+                    C
+                </div>
+
+                <div class="floating f2">
+                    Python
+                </div>
+
+                <div class="floating f3">
+                    HTML / CSS
+                </div>
+
+                <div class="floating f4">
+                    MySQL
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ABOUT
+    ========================= -->
+
+    <section id="about">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    About Me
+                </span>
+
+                <h2>
+                    Who I Am
+                </h2>
+
+                <p>
+                    A Computer Science and Engineering student focused on
+                    programming, problem solving and practical development.
+                </p>
+
+            </div>
+
+
+            <div class="about-grid">
+
+
+                <div class="glass-card">
+
+                    <h3>
+                        👋 About Me
+                    </h3>
+
+                    <p>
+                        I am currently pursuing a Bachelor of Technology in
+                        Computer Science and Engineering at Lovely Professional
+                        University, Phagwara, Punjab.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        I have developed foundational skills in C and Python,
+                        along with HTML and CSS. I am interested in applying
+                        programming concepts to practical projects and
+                        continuously improving my technical abilities.
+                    </p>
+
+                </div>
+
+
+                <div class="glass-card">
+
+                    <h3>
+                        ⚡ My Focus
+                    </h3>
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            Programming
+                        </span>
+
+                        <span class="tag">
+                            C
+                        </span>
+
+                        <span class="tag">
+                            Python
+                        </span>
+
+                        <span class="tag">
+                            Web Development
+                        </span>
+
+                        <span class="tag">
+                            HTML
+                        </span>
+
+                        <span class="tag">
+                            CSS
+                        </span>
+
+                        <span class="tag">
+                            MySQL
+                        </span>
+
+                        <span class="tag">
+                            Figma
+                        </span>
+
+                        <span class="tag">
+                            Problem Solving
+                        </span>
+
+                        <span class="tag">
+                            Team Collaboration
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SKILLS
+    ========================= -->
+
+    <section id="skills">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    My Skills
+                </span>
+
+                <h2>
+                    Technical Skills
+                </h2>
+
+                <p>
+                    Technologies, tools and strengths that I have developed
+                    through academics and projects.
+                </p>
+
+            </div>
+
+
+            <div class="skills-grid">
+
+
+                <div class="skill-card">
+
+                    <div class="icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        Programming
+                    </h3>
+
+                    <p>
+                        Programming fundamentals and problem solving using
+                        C and Python.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            C
+                        </span>
+
+                        <span class="tag">
+                            Python
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">
+                        🌐
+                    </div>
+
+                    <h3>
+                        Web Development
+                    </h3>
+
+                    <p>
+                        Foundational web development skills with experience
+                        in HTML and CSS.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            HTML
+                        </span>
+
+                        <span class="tag">
+                            CSS
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">
+                        🗄️
+                    </div>
+
+                    <h3>
+                        Database & Tools
+                    </h3>
+
+                    <p>
+                        Familiarity with databases and design tools used for
+                        developing and documenting solutions.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            MySQL
+                        </span>
+
+                        <span class="tag">
+                            Figma
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="skill-card">
+
+                    <div class="icon">
+                        🧩
+                    </div>
+
+                    <h3>
+                        Soft Skills
+                    </h3>
+
+                    <p>
+                        Strong focus on collaboration, adaptability,
+                        time management and problem solving.
+                    </p>
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            Problem Solving
+                        </span>
+
+                        <span class="tag">
+                            Teamwork
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         PROJECTS
+    ========================= -->
+
+    <section id="projects">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    My Work
+                </span>
+
+                <h2>
+                    Featured Project
+                </h2>
+
+                <p>
+                    A practical hardware project developed using Arduino,
+                    sensors and embedded programming.
+                </p>
+
+            </div>
+
+
+            <div class="projects-grid">
+
+
+                <div class="project">
+
+                    <div class="project-number">
+                        PROJECT 01
+                    </div>
+
+                    <h3>
+                        Arduino-Based Dual-Axis Solar Tracker
+                    </h3>
+
+                    <h4>
+                        Arduino UNO • Embedded C • LDR Sensors • Servo Motors
+                    </h4>
+
+                    <p>
+                        Developed an automated dual-axis solar tracking system
+                        using Arduino UNO and four LDR sensors to detect the
+                        direction of maximum sunlight.
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Developed an automated solar tracking system
+                            using Arduino UNO.
+                        </li>
+
+                        <li>
+                            Used four LDR sensors to detect the direction
+                            of maximum sunlight.
+                        </li>
+
+                        <li>
+                            Implemented horizontal and vertical servo control
+                            to continuously adjust the solar panel orientation
+                            for improved sunlight capture.
+                        </li>
+
+                        <li>
+                            Integrated sensor readings and tolerance-based
+                            control logic to automate panel positioning.
+                        </li>
+
+                        <li>
+                            Used SG90 servo motors to control the movement
+                            of the solar panel.
+                        </li>
+
+                    </ul>
+
+                    <div class="tags">
+
+                        <span class="tag">
+                            Arduino UNO
+                        </span>
+
+                        <span class="tag">
+                            Embedded C
+                        </span>
+
+                        <span class="tag">
+                            LDR Sensors
+                        </span>
+
+                        <span class="tag">
+                            Servo Motors
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CERTIFICATES
+    ========================= -->
+
+    <section id="certificates">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Certifications
+                </span>
+
+                <h2>
+                    Certificates
+                </h2>
+
+                <p>
+                    Certifications that support my programming foundation
+                    and technical learning.
+                </p>
+
+            </div>
+
+
+            <div class="certificates-grid">
+
+
+                <div class="certificate">
+
+                    <div class="icon">
+                        🐍
+                    </div>
+
+                    <h3>
+                        Programming Fundamentals using Python
+                    </h3>
+
+                    <p>
+                        Infosys Springboard
+                    </p>
+
+                    <span>
+                        July 2026
+                    </span>
+
+                </div>
+
+
+                <div class="certificate">
+
+                    <div class="icon">
+                        💻
+                    </div>
+
+                    <h3>
+                        C Programming
+                    </h3>
+
+                    <p>
+                        NeoColab
+                    </p>
+
+                    <span>
+                        May 2026
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         ACHIEVEMENTS
+    ========================= -->
+
+    <section id="achievements">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Highlights
+                </span>
+
+                <h2>
+                    My Achievements
+                </h2>
+
+                <p>
+                    Practical work and experiences from my academic journey.
+                </p>
+
+            </div>
+
+
+            <div class="achievement-list">
+
+
+                <div class="achievement">
+
+                    <div class="achievement-icon">
+                        ☀️
+                    </div>
+
+                    <p>
+                        Developed an Arduino-Based Dual-Axis Solar Tracker
+                        using LDR sensors and servo motors as a practical
+                        hardware project.
+                    </p>
+
+                </div>
+
+
+                <div class="achievement">
+
+                    <div class="achievement-icon">
+                        📊
+                    </div>
+
+                    <p>
+                        Documented a Digital Health Record Management System,
+                        including SRS documentation and UML/DFD diagrams.
+                    </p>
+
+                </div>
+
+
+                <div class="achievement">
+
+                    <div class="achievement-icon">
+                        🏆
+                    </div>
+
+                    <p>
+                        Participated in a Hackathon, collaborating with a team
+                        to develop and present a technology-based solution
+                        to a given problem statement within a limited time.
+                    </p>
+
+                </div>
+
+
+                <div class="achievement">
+
+                    <div class="achievement-icon">
+                        🌐
+                    </div>
+
+                    <p>
+                        Built foundational skills in Web Development,
+                        including HTML, CSS, JavaScript and event handling.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         SOFT SKILLS
+    ========================= -->
+
+    <section>
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    Beyond Code
+                </span>
+
+                <h2>
+                    Professional Strengths
+                </h2>
+
+            </div>
+
+
+            <div class="soft-skills">
+
+
+                <div class="soft-skill">
+
+                    <div class="emoji">
+                        🧠
+                    </div>
+
+                    <h3>
+                        Problem Solving
+                    </h3>
+
+                </div>
+
+
+                <div class="soft-skill">
+
+                    <div class="emoji">
+                        🤝
+                    </div>
+
+                    <h3>
+                        Team Collaboration
+                    </h3>
+
+                </div>
+
+
+                <div class="soft-skill">
+
+                    <div class="emoji">
+                        ⏱️
+                    </div>
+
+                    <h3>
+                        Time Management
+                    </h3>
+
+                </div>
+
+
+                <div class="soft-skill">
+
+                    <div class="emoji">
+                        🔄
+                    </div>
+
+                    <h3>
+                        Adaptability
+                    </h3>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         EDUCATION
+    ========================= -->
+
+    <section id="education">
+
+        <div class="container">
+
+            <div class="section-title">
+
+                <span>
+                    My Journey
+                </span>
+
+                <h2>
+                    Education
+                </h2>
+
+            </div>
+
+
+            <div class="timeline">
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <h3>
+                        Lovely Professional University
+                    </h3>
+
+                    <h4>
+                        Bachelor of Technology — Computer Science and Engineering
+                    </h4>
+
+                    <p>
+                        August 2025 – Present | Phagwara, Punjab
+                    </p>
+
+                    <p class="score">
+                        CGPA: 7.52
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <h3>
+                        ST. Josph’s School
+                    </h3>
+
+                    <h4>
+                        Higher Secondary Education
+                    </h4>
+
+                    <p>
+                        May 2021 – March 2022 | Nellore, Andhra Pradesh
+                    </p>
+
+                    <p class="score">
+                        Percentage: 88%
+                    </p>
+
+                </div>
+
+
+                <div class="timeline-item">
+
+                    <div class="timeline-dot"></div>
+
+                    <h3>
+                        B.B.S. School
+                    </h3>
+
+                    <h4>
+                        Secondary Education
+                    </h4>
+
+                    <p>
+                        June 2023 – March 2024
+                    </p>
+
+                    <p class="score">
+                        Percentage: 80%
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section id="contact">
+
+        <div class="container">
+
+            <div class="contact-box">
+
+                <h2>
+                    Let's Connect 🚀
+                </h2>
+
+                <p>
+                    I'm always interested in learning, collaborating on
+                    technology projects and connecting with fellow developers
+                    and students.
+                </p>
+
+
+                <div class="hero-buttons"
+                    style="justify-content:center;">
+
+
+                    <!-- CORRECT LINKEDIN LINK -->
+
+                    <a href="https://www.linkedin.com/in/raunak-pandey121/"
+                        target="_blank">
+
+                        LinkedIn
+
+                    </a>
+
+
+                    <!-- GITHUB -->
+
+                    <a href="https://github.com/Raunak-Pandey1"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn">
+
+                        GitHub
+
+                    </a>
+
+
+                    <!-- EMAIL -->
+
+                    <a href="mailto:raunakpandey589@gmail.com"
+                        class="btn">
+
+                        Email Me
+
+                    </a>
+
+
+                </div>
+
+
+                <div class="contact-info">
+
+                    <div class="contact-item">
+                        👤 Raunak Pandey
+                    </div>
+
+                    <div class="contact-item">
+                        📧 raunakpandey589@gmail.com
+                    </div>
+
+                    <div class="contact-item">
+                        📱 8882621187
+                    </div>
+
+                    <div class="contact-item">
+                        🎓 B.Tech CSE
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026
+
+            <span>
+                Raunak Pandey
+            </span>
+
+            · Computer Science & Engineering
+            · Developer
+            · Learner
+
+        </p>
+
+    </footer>
+
+
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
+
+    <script>
+
+        /* =========================
+           MOBILE MENU
+        ========================= */
+
+        function toggleMenu() {
+
+            const nav =
+                document.getElementById("navLinks");
+
+            nav.classList.toggle("active");
+
+        }
+
+
+        /* =========================
+           CLOSE MOBILE MENU
+        ========================= */
+
+        document
+            .querySelectorAll(".nav-links a")
+            .forEach(link => {
+
+                link.addEventListener("click", () => {
+
+                    document
+                        .getElementById("navLinks")
+                        .classList
+                        .remove("active");
+
+                });
+
+            });
+
+
+        /* =========================
+           SCROLL REVEAL
+        ========================= */
+
+        const observer =
+            new IntersectionObserver(
+
+                (entries) => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.style.opacity = "1";
+
+                            entry.target.style.transform =
+                                "translateY(0)";
+
+                        }
+
+                    });
+
+                },
+
+                {
+                    threshold: 0.12
+                }
+
+            );
+
+
+        document
+            .querySelectorAll(
+                ".glass-card, .skill-card, .project, .certificate, .achievement, .soft-skill, .timeline-item"
+            )
+            .forEach(element => {
+
+                element.style.opacity = "0";
+
+                element.style.transform =
+                    "translateY(25px)";
+
+                element.style.transition =
+                    "all 0.7s ease";
+
+                observer.observe(element);
+
+            });
+
+    </script>
+
+
+</body>
+
+</html>
+```
